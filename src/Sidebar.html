@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+      /* --- ESTILO GERAL (Dark Mode Compacto) --- */
+      body {
+        background-color: #1e1e1e;
+        color: #ffffff;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+      }
+
+      .header {
+        width: 100%;
+        background-color: #000000;
+        padding: 12px 0;
+        text-align: center;
+        border-bottom: 2px solid #333;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      .logo-text { font-size: 18px; font-weight: 800; letter-spacing: 1.5px; color: #fff; }
+      .logo-sub { font-size: 9px; color: #aaa; text-transform: uppercase; margin-top: 2px;}
+
+      /* --- BOTÕES --- */
+      .nav-btn {
+        width: 92%;
+        background-color: #333;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        margin: 3px 0;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        font-size: 11.5px;
+        font-weight: 500;
+        text-align: left;
+        transition: transform 0.1s, background-color 0.2s;
+      }
+
+      .nav-btn:hover {
+        background-color: #444;
+        transform: translateX(3px);
+        border-left: 3px solid #4CAF50;
+      }
+
+      .nav-btn:active { transform: scale(0.98); }
+
+      .nav-btn .material-icons { margin-right: 10px; font-size: 18px; color: #ddd; }
+
+      /* Cores Específicas */
+      .btn-voltar { background-color: #d32f2f; margin-bottom: 10px; font-weight: bold; justify-content: center; } 
+      .btn-voltar:hover { background-color: #b71c1c; border: none; }
+
+      .btn-acao { background-color: #1b5e20 !important; font-weight: bold; justify-content: center; margin-top: 8px;}
+      
+      .btn-interno { background-color: #444; margin-top: 8px; border: 1px solid #555; }
+      .btn-interno:hover { background-color: #555; border-color: #fff; }
+      
+      .btn-destaque { background-color: #0277bd !important; font-weight: bold; justify-content: center; margin-top: 20px; padding: 12px; }
+
+      .btn-config-trigger { margin-top: 15px; border: 1px solid #555; background: transparent; color: #aaa; }
+      .btn-config-trigger:hover { border-color: #fff; color: white; background: #222; }
+
+      .section-title { font-size: 10px; color: #777; width: 90%; margin: 12px 0 4px 0; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; }
+
+      .hidden { display: none !important; }
+      .fade-in { animation: fadeIn 0.3s ease-in-out; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </head>
+  <body>
+
+    <div class="header" onclick="mostrarPrincipal()">
+      <div class="logo-text">DSJ.3D</div>
+      <div class="logo-sub">Sistema Operacional</div>
+    </div>
+
+    <div id="menu-setup-inicial" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <div class="section-title" style="color: #4CAF50; font-size: 12px; margin-bottom: 10px;">CONFIGURAÇÃO OBRIGATÓRIA</div>
+      
+      <p style="font-size: 11px; color: #ccc; text-align: center; width: 90%; margin-bottom: 15px;">
+        Para garantir a precisão dos cálculos, você precisa carregar as configurações iniciais.
+      </p>
+
+      <button class="nav-btn btn-destaque" id="btnCarregarConfig" onclick="executarCarregamentoInicial()">
+        <span class="material-icons">save_alt</span> CARREGAR CONFIGURAÇÕES
+      </button>
+
+      </div>
+
+    <div id="menu-principal" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      
+      <div class="section-title">Vendas & Produtos</div>
+      
+      <button class="nav-btn" onclick="abrirSubMenu('menu-construtor', 'navConstrutor')">
+        <span class="material-icons">architecture</span> CONSTRUIR NOVO PRODUTO
+      </button>
+
+      <button class="nav-btn" onclick="abrirSubMenu('menu-info-produtos', 'navInfoProduto')">
+        <span class="material-icons">inventory_2</span> PRODUTOS CADASTRADOS
+      </button>
+      
+      <button class="nav-btn" onclick="abrirSubMenu('menu-vendas', 'navVendas')">
+        <span class="material-icons">shopping_cart</span> CADASTRAR VENDA
+      </button>
+
+      <div class="section-title">Produção & Estoque</div>
+      <button class="nav-btn" onclick="abrirSubMenu('menu-producao', 'navIrParaProducao')">
+        <span class="material-icons">precision_manufacturing</span> LANÇAR PRODUÇÃO
+      </button>
+      
+      <button class="nav-btn" onclick="abrirSubMenu('menu-filamentos', 'navIrParaCadFilamento')">
+        <span class="material-icons">playlist_add</span> CADASTRO FILAMENTOS
+      </button>
+      
+      <button class="nav-btn" onclick="abrirSubMenu('menu-estoque', 'navEstoque')">
+        <span class="material-icons">spoke</span> ESTOQUE FILAMENTOS
+      </button>
+
+      <div class="section-title">Gestão</div>
+      <button class="nav-btn" onclick="abrirSubMenu('menu-dashboard', 'navIrParaDashboard')">
+        <span class="material-icons">insights</span> RELATÓRIO CONSOLIDADO
+      </button>
+
+      <button class="nav-btn btn-config-trigger" onclick="mostrarConfig()">
+         <span class="material-icons">settings</span> CONFIGURAÇÕES >
+      </button>
+    </div>
+
+    <div id="menu-construtor" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">AÇÕES DO CONSTRUTOR</div>
+      
+      <button class="nav-btn btn-acao" id="btnFinalizar" onclick="executarConstrucao()">
+        <span class="material-icons">rocket_launch</span> FINALIZAR CONSTRUÇÃO
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-info-produtos', 'navInfoProduto')">
+        <span class="material-icons">inventory_2</span> IR PARA PRODUTOS CADASTRADOS
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-estoque', 'navEstoque')">
+        <span class="material-icons">spoke</span> CONSULTAR ESTOQUE
+      </button>
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-filamentos', 'navIrParaCadFilamento')">
+        <span class="material-icons">playlist_add</span> CONSULTAR CAD. FILAMENTOS
+      </button>
+    </div>
+
+    <div id="menu-info-produtos" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">GESTÃO DE PRODUTOS</div>
+      
+      <button class="nav-btn btn-acao" onclick="abrirSubMenu('menu-construtor', 'navConstrutor')">
+        <span class="material-icons">add_circle</span> CONSTRUIR NOVO PRODUTO
+      </button>
+
+      <button class="nav-btn btn-interno" id="btnRecalcular" onclick="executarRecalculoGeral()">
+        <span class="material-icons">sync</span> FORÇAR ATUALIZAÇÃO DE PREÇOS
+      </button>
+    </div>
+
+    <div id="menu-vendas" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">GESTÃO DE VENDAS</div>
+      
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-dashboard', 'navIrParaDashboard')">
+        <span class="material-icons">insights</span> VER RELATÓRIO CONSOLIDADO
+      </button>
+    </div>
+
+    <div id="menu-dashboard" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">GESTÃO FINANCEIRA</div>
+      
+      <button class="nav-btn btn-acao" id="btnAtualizarDash" onclick="executarAtualizacaoDashboard()">
+        <span class="material-icons">sync</span> ATUALIZAR DADOS AGORA
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-vendas', 'navVendas')">
+        <span class="material-icons">shopping_cart</span> IR PARA VENDAS
+      </button>
+    </div>
+
+    <div id="menu-producao" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">AÇÕES DE PRODUÇÃO</div>
+      <button class="nav-btn btn-acao" id="btnBaixaEstoque" onclick="executarBaixaEstoque()">
+        <span class="material-icons">inventory</span> DAR BAIXA NO ESTOQUE
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-estoque', 'navEstoque')">
+        <span class="material-icons">spoke</span> CONSULTAR ESTOQUE
+      </button>
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-filamentos', 'navIrParaCadFilamento')">
+        <span class="material-icons">playlist_add</span> CONSULTAR CAD. FILAMENTOS
+      </button>
+    </div>
+
+    <div id="menu-filamentos" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">CADASTRO DE FILAMENTOS</div>
+      
+      <button class="nav-btn btn-acao" onclick="executarAttEstoque(this)">
+        <span class="material-icons">sync</span> ATUALIZAR ESTOQUE
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-estoque', 'navEstoque')">
+        <span class="material-icons">spoke</span> IR PARA ESTOQUE
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-producao', 'navIrParaProducao')">
+        <span class="material-icons">precision_manufacturing</span> IR P/ PRODUÇÃO
+      </button>
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-construtor', 'navConstrutor')">
+        <span class="material-icons">architecture</span> IR P/ CONSTRUTOR
+      </button>
+    </div>
+
+    <div id="menu-estoque" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">ESTOQUE DE FILAMENTOS</div>
+      
+      <button class="nav-btn btn-acao" onclick="executarAttEstoque(this)">
+        <span class="material-icons">sync</span> ATUALIZAR ESTOQUE
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-filamentos', 'navIrParaCadFilamento')">
+        <span class="material-icons">playlist_add</span> IR PARA CADASTRO
+      </button>
+
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-producao', 'navIrParaProducao')">
+        <span class="material-icons">precision_manufacturing</span> IR P/ PRODUÇÃO
+      </button>
+      <button class="nav-btn btn-interno" onclick="abrirSubMenu('menu-construtor', 'navConstrutor')">
+        <span class="material-icons">architecture</span> IR P/ CONSTRUTOR
+      </button>
+    </div>
+
+    <div id="menu-config" class="hidden fade-in" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <button class="nav-btn btn-voltar" onclick="mostrarPrincipal()">
+        <span class="material-icons">arrow_back</span> VOLTAR AO MENU
+      </button>
+      <div class="section-title">Painel de Configurações</div>
+      
+      <button class="nav-btn" onclick="run('navComeceAqui')">
+        <span class="material-icons">info</span> INFORMAÇÕES E CONTATO
+      </button>
+      
+      <button class="nav-btn" onclick="run('navConfigAdicionais')">
+        <span class="material-icons">tune</span> CONFIGURAÇÕES ADICIONAIS
+      </button>
+
+      <button class="nav-btn" onclick="run('navConfigTaxas')">
+        <span class="material-icons">account_balance_wallet</span> TAXAS & PAGAMENTOS
+      </button>
+      <button class="nav-btn" onclick="run('navConfigMarketplace')">
+        <span class="material-icons">storefront</span> TAXAS MARKETPLACES
+      </button>
+      <button class="nav-btn" onclick="run('navConfigCustoFixo')">
+        <span class="material-icons">domain</span> CUSTO FIXO
+      </button>
+      <button class="nav-btn" onclick="run('navConfigManutencao')">
+        <span class="material-icons">build_circle</span> CUSTOS DE MANUTENÇÃO
+      </button>
+    </div>
+
+    <script>
+      window.onload = function() {
+        google.script.run.withSuccessHandler(function(mode) {
+          if (mode === 'SETUP') {
+             abrirSubMenu('menu-setup-inicial');
+          } else {
+             abrirSubMenu('menu-principal');
+          }
+        }).getSidebarState();
+      };
+
+      function run(funcName) {
+        google.script.run
+          .withFailureHandler(function(erro) { alert("Erro: " + erro.message); })
+          .withSuccessHandler(function() { console.log("OK: " + funcName); })
+          [funcName]();
+      }
+
+      function abrirSubMenu(menuId, navFunc) {
+        const menus = [
+          'menu-principal', 'menu-config', 'menu-construtor', 
+          'menu-info-produtos', 'menu-producao', 'menu-filamentos',
+          'menu-estoque', 'menu-dashboard', 'menu-vendas', 'menu-setup-inicial'
+        ];
+        
+        menus.forEach(id => {
+           const el = document.getElementById(id);
+           if(el) el.classList.add('hidden');
+        });
+        const alvo = document.getElementById(menuId);
+        if(alvo) alvo.classList.remove('hidden');
+        
+        if(navFunc) run(navFunc);
+      }
+
+      function mostrarPrincipal() { abrirSubMenu('menu-principal'); }
+      function mostrarConfig() { abrirSubMenu('menu-config'); }
+
+      // --- EXECUÇÃO DE FUNÇÕES ESPECÍFICAS ---
+
+      function executarConstrucao() {
+        const btn = document.getElementById('btnFinalizar');
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "PROCESSANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .finalizarConstrucaoProduto();
+      }
+
+      function executarRecalculoGeral() {
+        const btn = document.getElementById('btnRecalcular');
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "ATUALIZANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .recalcularTodosValoresMinimos();
+      }
+
+      function executarBaixaEstoque() {
+        const btn = document.getElementById('btnBaixaEstoque');
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "PROCESSANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .processarBaixaEstoqueProducao();
+      }
+      
+      function executarAtualizacaoDashboard() {
+        const btn = document.getElementById('btnAtualizarDash');
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "PROCESSANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .atualizarDashboard();
+      }
+
+      function executarAttEstoque(btnElement) {
+        const btn = btnElement || document.getElementById('btnAttEstoque'); 
+        if(!btn) return;
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "ATUALIZANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .atualizarEstoqueFilamento();
+      }
+
+      function executarCarregamentoInicial() {
+        const btn = document.getElementById('btnCarregarConfig');
+        const txt = btn.innerHTML;
+        btn.disabled = true; btn.innerText = "GRAVANDO...";
+        google.script.run
+          .withSuccessHandler(() => { btn.disabled = false; btn.innerHTML = txt; })
+          .withFailureHandler((err) => { alert("Erro: " + err.message); btn.disabled = false; btn.innerHTML = txt; })
+          .processarCarregamentoInicial();
+      }
+    </script>
+  </body>
+</html>
